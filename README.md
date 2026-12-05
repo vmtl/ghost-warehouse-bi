@@ -1,6 +1,6 @@
 # Ghost Warehouse BI — Enterprise Decision Intelligence
 
-Phase 1 starter for a native Power BI report using the public, synthetic Ghost Warehouse research archives. No Neon account, database credentials or paid infrastructure are needed. This is not yet a finished Power BI report.
+Archive-backed development foundation for a native Power BI report using the public, synthetic Ghost Warehouse research archives. No Neon account, database credentials or paid infrastructure are needed. This is not yet a finished Power BI report.
 
 ## Reproduce
 
@@ -23,7 +23,7 @@ The script downloads five immutable source files, checks Git blob hashes, reconc
 
 ## Status
 
-Source audit performed on actual GitHub JSON using JavaScript. Python extraction logic passed five local synthetic-fixture tests. The Python download/build against actual remote data must still pass GitHub Actions before extracts are released. The first actual-source Python run passed 1,973 checks and generated 383 rows. Native Power BI import, DAX execution, visual design and report distribution remain future phases.
+Source audit performed on actual GitHub JSON using JavaScript. Python extraction logic passed five local synthetic-fixture tests. The actual-source Python build passed 1,973 checks and generated 383 rows; release validation passed 36 additional KPI checks. The public v1 extracts were published at commit `0ebd319fb56546ef29b57318d71f83222664e540` and all six published blobs match the first validated workflow artifact byte for byte. See [successful workflow](https://github.com/vmtl/ghost-warehouse-bi/actions/runs/47574599648). Native Power BI import, DAX execution, visual design and report distribution remain future phases.
 
 ## Desktop starter
 
