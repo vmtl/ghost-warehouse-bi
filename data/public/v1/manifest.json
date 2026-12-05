@@ -1,0 +1,44 @@
+{
+  "source_commit": "b2b82f0645067fec9754c2e5226b96305949ad3e",
+  "checks_passed": 1973,
+  "mismatches": 0,
+  "row_counts": {
+    "DimDate": 61,
+    "DimScenario": 4,
+    "FactDailyOperations": 106,
+    "FactInventorySnapshot": 106,
+    "FactFinancialPerformance": 106
+  },
+  "sources": [
+    {
+      "source": "snapshot",
+      "url": "https://raw.githubusercontent.com/vmtl/ghost-warehouse/b2b82f0645067fec9754c2e5226b96305949ad3e/app/portfolio/experiment-snapshot.json",
+      "git_blob_sha": "20a38d65d0446c4d63a1e85f97cc7b3e7704e85e",
+      "sha256": "fa678f384f495dc783035cba8fda54fddd97ffe4d8f06e5fbd641a223171607e"
+    },
+    {
+      "source": "receiving",
+      "url": "https://raw.githubusercontent.com/vmtl/ghost-warehouse/b2b82f0645067fec9754c2e5226b96305949ad3e/app/receiving-intelligence/receiving-evidence.json",
+      "git_blob_sha": "84eaf7994ea546c50b455ee11872809f468ed2f6",
+      "sha256": "bfe0efb94fedb146ffe2df79d318dff434441e921b009d20bb0153639a762dfc"
+    },
+    {
+      "source": "predictive",
+      "url": "https://raw.githubusercontent.com/vmtl/ghost-warehouse/b2b82f0645067fec9754c2e5226b96305949ad3e/app/predictive-research/predictive-evidence.json",
+      "git_blob_sha": "77131c12710fd78a15ad697b3bfb78d2b8b5efd2",
+      "sha256": "2cabefb42a6bdf49fb3b3a15ac33edb490e016317d252cae94f2ed4f5e5f09e6"
+    },
+    {
+      "source": "financial",
+      "url": "https://raw.githubusercontent.com/vmtl/ghost-warehouse/b2b82f0645067fec9754c2e5226b96305949ad3e/app/financial-intelligence/financial-evidence.json",
+      "git_blob_sha": "998ca0198bd9cf40a14a5714a09114e9125e42c8",
+      "sha256": "25512ffc1a301385b1c39292b3b2f4f7e23f34e9ceb2a9a6c1b81491bbd01099"
+    },
+    {
+      "source": "inventory",
+      "url": "https://raw.githubusercontent.com/vmtl/ghost-warehouse/b2b82f0645067fec9754c2e5226b96305949ad3e/app/inventory-intelligence/inventory-evidence.json",
+      "git_blob_sha": "6ee294bcc29df92a9b7857860c9c78e0c32e7311",
+      "sha256": "50c99e4cedc81e758970046ee5fdca72c5926354d4e2d69b1c885a35cff563de"
+    }
+  ]
+}

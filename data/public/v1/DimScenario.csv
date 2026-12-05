@@ -1,0 +1,5 @@
+ScenarioKey,Experiment,Policy,IsBaseline
+receiving:control,receiving,control,1
+receiving:optimized,receiving,optimized,0
+replenishment:static,replenishment,static,1
+replenishment:predictive,replenishment,predictive,0
