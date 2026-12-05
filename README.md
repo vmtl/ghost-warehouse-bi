@@ -11,7 +11,7 @@ python -m unittest discover -s tests -v
 python scripts/build_data.py
 ```
 
-The script downloads five immutable source files, checks Git blob hashes, reconciles the matching evidence, and writes five CSVs plus `manifest.json` to `data/processed/`. Re-run with `--offline` after the initial successful download. The GitHub Actions workflow also builds and uploads the extracts as an artifact; it does not commit them or deploy a website. Publish verified CSVs to a versioned public release or dedicated data directory in a later step for credential-free report refresh.
+The script downloads five immutable source files, checks Git blob hashes, reconciles the matching evidence, and writes five CSVs plus `manifest.json` to `data/processed/`. Re-run with `--offline` after the initial successful download. GitHub Actions builds and uploads the extracts, validates expected KPIs, then publishes a versioned snapshot at `data/public/v1/` on main or verifies that an existing snapshot is byte-identical. It never deploys a website.
 
 ## Model
 
@@ -23,4 +23,14 @@ The script downloads five immutable source files, checks Git blob hashes, reconc
 
 ## Status
 
-Source audit performed on actual GitHub JSON using JavaScript. Python extraction logic passed five local synthetic-fixture tests. The Python download/build against actual remote data must still pass GitHub Actions before extracts are released. Native Power BI import, DAX, visual design and public distribution are future phases.
+Source audit performed on actual GitHub JSON using JavaScript. Python extraction logic passed five local synthetic-fixture tests. The Python download/build against actual remote data must still pass GitHub Actions before extracts are released. The first actual-source Python run passed 1,973 checks and generated 383 rows. Native Power BI import, DAX execution, visual design and report distribution remain future phases.
+
+## Desktop starter
+
+- [Public data v1](data/public/v1/)
+- [Power Query M import](power-query/README.md)
+- [Semantic model contract](semantic-model/README.md)
+- [Starter DAX measures](dax/README.md)
+- [KPI validation and acceptance](validation/README.md)
+
+No PBIX or live Power BI Service deployment yet.

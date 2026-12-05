@@ -1,0 +1,5 @@
+# Power Query import — archive v1
+
+Create six blank queries in Desktop. Name the first `fnLoadCsv`, paste its M code into Advanced Editor, and disable load for it. Create the other five using the identically named M files. Enable load for those five only. Choose Anonymous for https://raw.githubusercontent.com if prompted; public data only. Apply changes. The function uses a constant web host plus RelativePath, verifies exact column order and types, preserves missing values as null, uses US culture for dates/numbers and uses fixed decimal currency types. Percentages arrive as fractions and are not divided by 100 again.
+
+Default source: `main/data/public/v1/`, a versioned directory that CI refuses to overwrite with different data. For strict reproducibility, replace main with the publication commit SHA after publication. For a future version, change v1 in the function only. No database or secrets. The scripts are prepared but not yet executed in Power BI Desktop. If credentials or schema errors occur, resolve them rather than substituting data.

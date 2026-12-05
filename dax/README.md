@@ -1,0 +1,7 @@
+# Starter DAX measures (31)
+
+Create measures individually via Modeling > New measure, using the measure name and expression in starter-measures.dax. A file with multiple definitions is not a single paste into the formula bar. Set a consistent home table (FactDailyOperations initially or a dedicated measures table). Percent measures: percentage with two decimals. USD: currency, two decimals. Counts: whole numbers. Per-day measures: decimal, two decimals.
+
+Each absolute KPI requires one ScenarioKey. A multi-arm total is deliberately blank. Snapshot calculations use the last observed fact date and do not roll back to an earlier nonblank value. Receiving does not have inventory value or carrying costs; replenishment does not have occupancy. Shipment-to-demand is a ratio of sums, not service level. Net backlog growth means new orders minus shipped orders; it does not imply an opening snapshot exists. Trailing 14 calendar days intentionally looks outside the selected date window up to the last observed day, never inventing dates or zero filling. Baseline comparison is within one experiment, retaining date filters; current archive has matched dates. Revalidate coverage before using on another dataset.
+
+Test the measures in Desktop against validation/expected_kpis.csv. The DAX is authored but has not been executed by a Power BI engine. Do not mark semantic model/DAX phase complete yet.

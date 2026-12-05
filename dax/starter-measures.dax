@@ -1,0 +1,196 @@
+New Orders =
+IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[NewOrders]))
+
+// ----
+
+Shipped Orders =
+IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[ShippedOrders]))
+
+// ----
+
+Shipped Units =
+IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[ShippedUnits]))
+
+// ----
+
+Received Units =
+IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[ReceivedUnits]))
+
+// ----
+
+Receiving Deferrals =
+IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[DeferredReceivingUnits]))
+
+// ----
+
+Purchase Orders Created =
+IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[PurchaseOrdersCreated]))
+
+// ----
+
+Ordered Units =
+IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[OrderedUnits]))
+
+// ----
+
+Shipment Revenue USD =
+IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[ShipmentRevenueUSD]))
+
+// ----
+
+Modeled Operating Income USD =
+IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[ModeledOperatingIncomeUSD]))
+
+// ----
+
+Purchase Commitments USD =
+IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[PurchaseCommitmentsUSD]))
+
+// ----
+
+Modeled Carrying Cost USD =
+IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[ModeledDailyCarryingCostUSD]))
+
+// ----
+
+Operating Days =
+IF(HASONEVALUE(DimScenario[ScenarioKey]), DISTINCTCOUNT(FactDailyOperations[Date]))
+
+// ----
+
+Shipment to Demand % =
+DIVIDE([Shipped Orders], [New Orders])
+
+// ----
+
+Modeled Operating Margin % =
+DIVIDE([Modeled Operating Income USD], [Shipment Revenue USD])
+
+// ----
+
+Orders per Operating Day =
+DIVIDE([New Orders], [Operating Days])
+
+// ----
+
+Shipments per Operating Day =
+DIVIDE([Shipped Orders], [Operating Days])
+
+// ----
+
+Net Backlog Growth =
+IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK([Operating Days]), [New Orders] - [Shipped Orders])
+
+// ----
+
+Closing Backlog =
+VAR LastDay = MAX(FactDailyOperations[Date])
+RETURN
+    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+        CALCULATE(MAX(FactDailyOperations[ClosingBacklog]), KEEPFILTERS(DimDate[Date] = LastDay)))
+
+// ----
+
+Closing Backlog Units =
+VAR LastDay = MAX(FactDailyOperations[Date])
+RETURN
+    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+        CALCULATE(MAX(FactDailyOperations[ClosingBacklogUnits]), KEEPFILTERS(DimDate[Date] = LastDay)))
+
+// ----
+
+Closing Inventory Units =
+VAR LastDay = MAX(FactInventorySnapshot[Date])
+RETURN
+    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+        CALCULATE(MAX(FactInventorySnapshot[ClosingInventoryUnits]), KEEPFILTERS(DimDate[Date] = LastDay)))
+
+// ----
+
+Occupied Locations =
+VAR LastDay = MAX(FactInventorySnapshot[Date])
+RETURN
+    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+        CALCULATE(MAX(FactInventorySnapshot[OccupiedLocations]), KEEPFILTERS(DimDate[Date] = LastDay)))
+
+// ----
+
+Empty Locations =
+VAR LastDay = MAX(FactInventorySnapshot[Date])
+RETURN
+    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+        CALCULATE(MAX(FactInventorySnapshot[EmptyLocations]), KEEPFILTERS(DimDate[Date] = LastDay)))
+
+// ----
+
+Occupancy % =
+VAR LastDay = MAX(FactInventorySnapshot[Date])
+RETURN
+    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+        CALCULATE(MAX(FactInventorySnapshot[OccupancyPct]), KEEPFILTERS(DimDate[Date] = LastDay)))
+
+// ----
+
+Volume Utilization % =
+VAR LastDay = MAX(FactInventorySnapshot[Date])
+RETURN
+    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+        CALCULATE(MAX(FactInventorySnapshot[VolumeUtilizationPct]), KEEPFILTERS(DimDate[Date] = LastDay)))
+
+// ----
+
+Over Capacity Locations =
+VAR LastDay = MAX(FactInventorySnapshot[Date])
+RETURN
+    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+        CALCULATE(MAX(FactInventorySnapshot[OverCapacityLocations]), KEEPFILTERS(DimDate[Date] = LastDay)))
+
+// ----
+
+Zero Stock Active SKUs =
+VAR LastDay = MAX(FactInventorySnapshot[Date])
+RETURN
+    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+        CALCULATE(MAX(FactInventorySnapshot[ZeroStockActiveSKUs]), KEEPFILTERS(DimDate[Date] = LastDay)))
+
+// ----
+
+Closing Inventory Value USD =
+VAR LastDay = MAX(FactFinancialPerformance[Date])
+RETURN
+    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+        CALCULATE(MAX(FactFinancialPerformance[ClosingInventoryValueUSD]), KEEPFILTERS(DimDate[Date] = LastDay)))
+
+// ----
+
+Closing Backlog Value USD =
+VAR LastDay = MAX(FactFinancialPerformance[Date])
+RETURN
+    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+        CALCULATE(MAX(FactFinancialPerformance[ClosingBacklogValueUSD]), KEEPFILTERS(DimDate[Date] = LastDay)))
+
+// ----
+
+Trailing 14 Calendar Day Orders per Operating Day =
+VAR EndDay = MAX(FactDailyOperations[Date])
+RETURN
+    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(EndDay),
+        CALCULATE([Orders per Operating Day],
+            FILTER(ALL(DimDate), DimDate[Date] > EndDay - 14 && DimDate[Date] <= EndDay)))
+
+// ----
+
+Baseline Shipped Orders =
+VAR Experiment = SELECTEDVALUE(DimScenario[Experiment])
+RETURN
+    IF(NOT ISBLANK(Experiment),
+        CALCULATE([Shipped Orders], REMOVEFILTERS(DimScenario),
+            DimScenario[Experiment] = Experiment, DimScenario[IsBaseline] = 1))
+
+// ----
+
+Shipped Orders vs Baseline % =
+VAR Baseline = [Baseline Shipped Orders]
+RETURN
+    IF(NOT ISBLANK([Shipped Orders]) && Baseline > 0,
+        DIVIDE([Shipped Orders] - Baseline, Baseline))

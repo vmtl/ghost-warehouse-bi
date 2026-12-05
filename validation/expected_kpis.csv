@@ -1,0 +1,5 @@
+ScenarioKey,OperatingDays,NewOrders,ShippedOrders,ReceivedUnits,ClosingBacklog,ClosingInventoryUnits,ShipmentRevenueUSD,ModeledOperatingIncomeUSD,PurchaseCommitmentsUSD
+receiving:control,26,10517,4983,17406,5534,13671,5952779.57,1430357.72,10075986.43
+receiving:optimized,26,10517,5681,22501,4836,14174,7028809.22,1788901.36,10075986.43
+replenishment:static,27,6178,2371,16854,8643,20132,2592812.57,297426.45,6368674.87
+replenishment:predictive,27,6178,2157,14038,8857,18589,2333040.86,211153.26,11065545.07

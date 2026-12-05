@@ -2,9 +2,12 @@ name: Build and validate BI extracts
 on:
   workflow_dispatch:
   push:
-    paths: ['scripts/**', 'tests/**', '.github/workflows/build-data.yml']
+    paths: ['scripts/**', 'tests/**', 'validation/**', '.github/workflows/build-data.yml', 'data/public/**']
 permissions:
   contents: read
+concurrency:
+  group: bi-data-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -15,7 +18,43 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
       - run: python scripts/build_data.py
+      - run: python scripts/validate_release.py data/processed
       - uses: actions/upload-artifact@v4
         with:
           name: ghost-warehouse-bi-extracts
           path: data/processed/
+  publish-v1:
+    if: github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: ghost-warehouse-bi-extracts
+          path: validated-extracts
+      - name: Publish immutable v1 snapshot or verify existing snapshot
+        env:
+          SOURCE_RUN_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$(git rev-parse HEAD)" != "$SOURCE_RUN_SHA" ]; then
+            echo "Main moved during validation; refusing stale publication."
+            exit 1
+          fi
+          if [ -d data/public/v1 ]; then
+            diff -r data/public/v1 validated-extracts
+            echo "Existing v1 snapshot matches validated output."
+          else
+            mkdir -p data/public/v1
+            cp validated-extracts/* data/public/v1/
+            git add data/public/v1
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Publish validated Ghost Warehouse BI data v1"
+            git push origin HEAD:main
+          fi
