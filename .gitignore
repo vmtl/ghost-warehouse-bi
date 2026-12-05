@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+data/raw/
+data/processed/
+.pbi/cache.abf
+.pbi/localSettings.json
