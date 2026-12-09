@@ -1,0 +1,36 @@
+{
+  "name": "Ghost Warehouse | Enterprise Intelligence",
+  "dataColors": [
+    "#176B69",
+    "#3977B5",
+    "#B88A38",
+    "#64748B",
+    "#7C5CA8",
+    "#D97745",
+    "#419A86",
+    "#A8B9CC"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#172B40",
+  "tableAccent": "#176B69",
+  "good": "#217346",
+  "neutral": "#B88A38",
+  "bad": "#B54747",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#172B40"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#334155"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 26,
+      "color": "#172B40"
+    }
+  }
+}
