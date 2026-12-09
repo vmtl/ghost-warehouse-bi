@@ -114,202 +114,233 @@ createOrReplace
 
 	table FactDailyOperations
 
-		measure 'New Orders' =
-			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[NewOrders]))
+		measure 'New Orders' = ```
+				IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[NewOrders]))
+			```
 			formatString: #,0
 			displayFolder: Operations
 
-		measure 'Shipped Orders' =
-			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[ShippedOrders]))
+		measure 'Shipped Orders' = ```
+				IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[ShippedOrders]))
+			```
 			formatString: #,0
 			displayFolder: Operations
 
-		measure 'Shipped Units' =
-			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[ShippedUnits]))
+		measure 'Shipped Units' = ```
+				IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[ShippedUnits]))
+			```
 			formatString: #,0
 			displayFolder: Operations
 
-		measure 'Received Units' =
-			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[ReceivedUnits]))
+		measure 'Received Units' = ```
+				IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[ReceivedUnits]))
+			```
 			formatString: #,0
 			displayFolder: Operations
 
-		measure 'Receiving Deferrals' =
-			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[DeferredReceivingUnits]))
+		measure 'Receiving Deferrals' = ```
+				IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[DeferredReceivingUnits]))
+			```
 			formatString: #,0
 			displayFolder: Operations
 
-		measure 'Purchase Orders Created' =
-			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[PurchaseOrdersCreated]))
+		measure 'Purchase Orders Created' = ```
+				IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[PurchaseOrdersCreated]))
+			```
 			formatString: #,0
 			displayFolder: Operations
 
-		measure 'Ordered Units' =
-			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[OrderedUnits]))
+		measure 'Ordered Units' = ```
+				IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[OrderedUnits]))
+			```
 			formatString: #,0
 			displayFolder: Operations
 
-		measure 'Shipment Revenue USD' =
-			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[ShipmentRevenueUSD]))
+		measure 'Shipment Revenue USD' = ```
+				IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[ShipmentRevenueUSD]))
+			```
 			formatString: $#,0.00;($#,0.00);$0.00
 			displayFolder: Financial performance
 
-		measure 'Modeled Operating Income USD' =
-			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[ModeledOperatingIncomeUSD]))
+		measure 'Modeled Operating Income USD' = ```
+				IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[ModeledOperatingIncomeUSD]))
+			```
 			formatString: $#,0.00;($#,0.00);$0.00
 			displayFolder: Financial performance
 
-		measure 'Purchase Commitments USD' =
-			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[PurchaseCommitmentsUSD]))
+		measure 'Purchase Commitments USD' = ```
+				IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[PurchaseCommitmentsUSD]))
+			```
 			formatString: $#,0.00;($#,0.00);$0.00
 			displayFolder: Financial performance
 
-		measure 'Modeled Carrying Cost USD' =
-			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[ModeledDailyCarryingCostUSD]))
+		measure 'Modeled Carrying Cost USD' = ```
+				IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[ModeledDailyCarryingCostUSD]))
+			```
 			formatString: $#,0.00;($#,0.00);$0.00
 			displayFolder: Financial performance
 
-		measure 'Operating Days' =
-			IF(HASONEVALUE(DimScenario[ScenarioKey]), DISTINCTCOUNT(FactDailyOperations[Date]))
+		measure 'Operating Days' = ```
+				IF(HASONEVALUE(DimScenario[ScenarioKey]), DISTINCTCOUNT(FactDailyOperations[Date]))
+			```
 			formatString: #,0
 			displayFolder: Operations
 
-		measure 'Shipment to Demand %' =
-			DIVIDE([Shipped Orders], [New Orders])
+		measure 'Shipment to Demand %' = ```
+				DIVIDE([Shipped Orders], [New Orders])
+			```
 			formatString: 0.00%
 			displayFolder: Operations
 
-		measure 'Modeled Operating Margin %' =
-			DIVIDE([Modeled Operating Income USD], [Shipment Revenue USD])
+		measure 'Modeled Operating Margin %' = ```
+				DIVIDE([Modeled Operating Income USD], [Shipment Revenue USD])
+			```
 			formatString: 0.00%
 			displayFolder: Financial performance
 
-		measure 'Orders per Operating Day' =
-			DIVIDE([New Orders], [Operating Days])
+		measure 'Orders per Operating Day' = ```
+				DIVIDE([New Orders], [Operating Days])
+			```
 			formatString: #,0.00
 			displayFolder: Operations
 
-		measure 'Shipments per Operating Day' =
-			DIVIDE([Shipped Orders], [Operating Days])
+		measure 'Shipments per Operating Day' = ```
+				DIVIDE([Shipped Orders], [Operating Days])
+			```
 			formatString: #,0.00
 			displayFolder: Operations
 
-		measure 'Net Backlog Growth' =
-			IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK([Operating Days]), [New Orders] - [Shipped Orders])
+		measure 'Net Backlog Growth' = ```
+				IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK([Operating Days]), [New Orders] - [Shipped Orders])
+			```
 			formatString: #,0
 			displayFolder: Operations
 
-		measure 'Closing Backlog' =
-			VAR LastDay = MAX(FactDailyOperations[Date])
-			RETURN
-			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
-			        CALCULATE(MAX(FactDailyOperations[ClosingBacklog]), KEEPFILTERS(DimDate[Date] = LastDay)))
+		measure 'Closing Backlog' = ```
+				VAR LastDay = MAX(FactDailyOperations[Date])
+				RETURN
+				    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+				        CALCULATE(MAX(FactDailyOperations[ClosingBacklog]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			```
 			formatString: #,0
 			displayFolder: Operations
 
-		measure 'Closing Backlog Units' =
-			VAR LastDay = MAX(FactDailyOperations[Date])
-			RETURN
-			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
-			        CALCULATE(MAX(FactDailyOperations[ClosingBacklogUnits]), KEEPFILTERS(DimDate[Date] = LastDay)))
+		measure 'Closing Backlog Units' = ```
+				VAR LastDay = MAX(FactDailyOperations[Date])
+				RETURN
+				    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+				        CALCULATE(MAX(FactDailyOperations[ClosingBacklogUnits]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			```
 			formatString: #,0
 			displayFolder: Operations
 
-		measure 'Closing Inventory Units' =
-			VAR LastDay = MAX(FactInventorySnapshot[Date])
-			RETURN
-			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
-			        CALCULATE(MAX(FactInventorySnapshot[ClosingInventoryUnits]), KEEPFILTERS(DimDate[Date] = LastDay)))
+		measure 'Closing Inventory Units' = ```
+				VAR LastDay = MAX(FactInventorySnapshot[Date])
+				RETURN
+				    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+				        CALCULATE(MAX(FactInventorySnapshot[ClosingInventoryUnits]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			```
 			formatString: #,0
 			displayFolder: Inventory & capacity
 
-		measure 'Occupied Locations' =
-			VAR LastDay = MAX(FactInventorySnapshot[Date])
-			RETURN
-			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
-			        CALCULATE(MAX(FactInventorySnapshot[OccupiedLocations]), KEEPFILTERS(DimDate[Date] = LastDay)))
+		measure 'Occupied Locations' = ```
+				VAR LastDay = MAX(FactInventorySnapshot[Date])
+				RETURN
+				    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+				        CALCULATE(MAX(FactInventorySnapshot[OccupiedLocations]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			```
 			formatString: #,0
 			displayFolder: Inventory & capacity
 
-		measure 'Empty Locations' =
-			VAR LastDay = MAX(FactInventorySnapshot[Date])
-			RETURN
-			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
-			        CALCULATE(MAX(FactInventorySnapshot[EmptyLocations]), KEEPFILTERS(DimDate[Date] = LastDay)))
+		measure 'Empty Locations' = ```
+				VAR LastDay = MAX(FactInventorySnapshot[Date])
+				RETURN
+				    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+				        CALCULATE(MAX(FactInventorySnapshot[EmptyLocations]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			```
 			formatString: #,0
 			displayFolder: Inventory & capacity
 
-		measure 'Occupancy %' =
-			VAR LastDay = MAX(FactInventorySnapshot[Date])
-			RETURN
-			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
-			        CALCULATE(MAX(FactInventorySnapshot[OccupancyPct]), KEEPFILTERS(DimDate[Date] = LastDay)))
+		measure 'Occupancy %' = ```
+				VAR LastDay = MAX(FactInventorySnapshot[Date])
+				RETURN
+				    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+				        CALCULATE(MAX(FactInventorySnapshot[OccupancyPct]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			```
 			formatString: 0.00%
 			displayFolder: Inventory & capacity
 
-		measure 'Volume Utilization %' =
-			VAR LastDay = MAX(FactInventorySnapshot[Date])
-			RETURN
-			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
-			        CALCULATE(MAX(FactInventorySnapshot[VolumeUtilizationPct]), KEEPFILTERS(DimDate[Date] = LastDay)))
+		measure 'Volume Utilization %' = ```
+				VAR LastDay = MAX(FactInventorySnapshot[Date])
+				RETURN
+				    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+				        CALCULATE(MAX(FactInventorySnapshot[VolumeUtilizationPct]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			```
 			formatString: 0.00%
 			displayFolder: Inventory & capacity
 
-		measure 'Over Capacity Locations' =
-			VAR LastDay = MAX(FactInventorySnapshot[Date])
-			RETURN
-			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
-			        CALCULATE(MAX(FactInventorySnapshot[OverCapacityLocations]), KEEPFILTERS(DimDate[Date] = LastDay)))
+		measure 'Over Capacity Locations' = ```
+				VAR LastDay = MAX(FactInventorySnapshot[Date])
+				RETURN
+				    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+				        CALCULATE(MAX(FactInventorySnapshot[OverCapacityLocations]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			```
 			formatString: #,0
 			displayFolder: Inventory & capacity
 
-		measure 'Zero Stock Active SKUs' =
-			VAR LastDay = MAX(FactInventorySnapshot[Date])
-			RETURN
-			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
-			        CALCULATE(MAX(FactInventorySnapshot[ZeroStockActiveSKUs]), KEEPFILTERS(DimDate[Date] = LastDay)))
+		measure 'Zero Stock Active SKUs' = ```
+				VAR LastDay = MAX(FactInventorySnapshot[Date])
+				RETURN
+				    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+				        CALCULATE(MAX(FactInventorySnapshot[ZeroStockActiveSKUs]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			```
 			formatString: #,0
 			displayFolder: Inventory & capacity
 
-		measure 'Closing Inventory Value USD' =
-			VAR LastDay = MAX(FactFinancialPerformance[Date])
-			RETURN
-			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
-			        CALCULATE(MAX(FactFinancialPerformance[ClosingInventoryValueUSD]), KEEPFILTERS(DimDate[Date] = LastDay)))
+		measure 'Closing Inventory Value USD' = ```
+				VAR LastDay = MAX(FactFinancialPerformance[Date])
+				RETURN
+				    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+				        CALCULATE(MAX(FactFinancialPerformance[ClosingInventoryValueUSD]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			```
 			formatString: $#,0.00;($#,0.00);$0.00
 			displayFolder: Inventory & capacity
 
-		measure 'Closing Backlog Value USD' =
-			VAR LastDay = MAX(FactFinancialPerformance[Date])
-			RETURN
-			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
-			        CALCULATE(MAX(FactFinancialPerformance[ClosingBacklogValueUSD]), KEEPFILTERS(DimDate[Date] = LastDay)))
+		measure 'Closing Backlog Value USD' = ```
+				VAR LastDay = MAX(FactFinancialPerformance[Date])
+				RETURN
+				    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+				        CALCULATE(MAX(FactFinancialPerformance[ClosingBacklogValueUSD]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			```
 			formatString: $#,0.00;($#,0.00);$0.00
 			displayFolder: Financial performance
 
-		measure 'Trailing 14 Calendar Day Orders per Operating Day' =
-			VAR EndDay = MAX(FactDailyOperations[Date])
-			RETURN
-			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(EndDay),
-			        CALCULATE([Orders per Operating Day],
-			            FILTER(ALL(DimDate), DimDate[Date] > EndDay - 14 && DimDate[Date] <= EndDay)))
+		measure 'Trailing 14 Calendar Day Orders per Operating Day' = ```
+				VAR EndDay = MAX(FactDailyOperations[Date])
+				RETURN
+				    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(EndDay),
+				        CALCULATE([Orders per Operating Day],
+				            FILTER(ALL(DimDate), DimDate[Date] > EndDay - 14 && DimDate[Date] <= EndDay)))
+			```
 			formatString: #,0.00
 			displayFolder: Operations
 
-		measure 'Baseline Shipped Orders' =
-			VAR Experiment = SELECTEDVALUE(DimScenario[Experiment])
-			RETURN
-			    IF(NOT ISBLANK(Experiment),
-			        CALCULATE([Shipped Orders], REMOVEFILTERS(DimScenario),
-			            DimScenario[Experiment] = Experiment, DimScenario[IsBaseline] = 1))
+		measure 'Baseline Shipped Orders' = ```
+				VAR Experiment = SELECTEDVALUE(DimScenario[Experiment])
+				RETURN
+				    IF(NOT ISBLANK(Experiment),
+				        CALCULATE([Shipped Orders], REMOVEFILTERS(DimScenario),
+				            DimScenario[Experiment] = Experiment, DimScenario[IsBaseline] = 1))
+			```
 			formatString: #,0
 			displayFolder: Policy comparison
 
-		measure 'Shipped Orders vs Baseline %' =
-			VAR Baseline = [Baseline Shipped Orders]
-			RETURN
-			    IF(NOT ISBLANK([Shipped Orders]) && Baseline > 0,
-			        DIVIDE([Shipped Orders] - Baseline, Baseline))
+		measure 'Shipped Orders vs Baseline %' = ```
+				VAR Baseline = [Baseline Shipped Orders]
+				RETURN
+				    IF(NOT ISBLANK([Shipped Orders]) && Baseline > 0,
+				        DIVIDE([Shipped Orders] - Baseline, Baseline))
+			```
 			formatString: 0.00%
 			displayFolder: Policy comparison
 
