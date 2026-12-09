@@ -1,0 +1,618 @@
+createOrReplace
+
+	table DimDate
+
+		column Date
+			dataType: dateTime
+			formatString: yyyy-MM-dd
+			summarizeBy: none
+			sourceColumn: Date
+
+		column Year
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Year
+
+		column Month
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: Month
+
+		column YearMonth
+			dataType: string
+			summarizeBy: none
+			sourceColumn: YearMonth
+
+		column WeekStart
+			dataType: dateTime
+			formatString: yyyy-MM-dd
+			summarizeBy: none
+			sourceColumn: WeekStart
+
+		column IsObservedOperatingDay
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: IsObservedOperatingDay
+
+		partition DimDate = m
+			mode: import
+			source =
+				let
+				    LoadCsv = (fileName as text, columnTypes as list) as table =>
+				let
+				    Source = Csv.Document(
+				        Web.Contents("https://raw.githubusercontent.com",
+				            [RelativePath = "vmtl/ghost-warehouse-bi/0ebd319fb56546ef29b57318d71f83222664e540/data/public/v1/" & fileName]),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Expected = List.Transform(columnTypes, each _{0}),
+				    Checked = if Table.ColumnNames(Headers) = Expected then Headers
+				        else error "Unexpected CSV schema: " & fileName,
+				    Nulls = Table.ReplaceValue(Checked, "", null, Replacer.ReplaceValue, Expected),
+				    Typed = Table.TransformColumnTypes(Nulls, columnTypes, "en-US")
+				in
+				    Typed,
+				    Source = LoadCsv("DimDate.csv", {
+				        {"Date", type date},
+				        {"Year", Int64.Type},
+				        {"Month", Int64.Type},
+				        {"YearMonth", type text},
+				        {"WeekStart", type date},
+				        {"IsObservedOperatingDay", Int64.Type}
+				    })
+				in
+				    Source
+
+	table DimScenario
+
+		column ScenarioKey
+			dataType: string
+			summarizeBy: none
+			sourceColumn: ScenarioKey
+
+		column Experiment
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Experiment
+
+		column Policy
+			dataType: string
+			summarizeBy: none
+			sourceColumn: Policy
+
+		column IsBaseline
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: IsBaseline
+
+		partition DimScenario = m
+			mode: import
+			source =
+				let
+				    LoadCsv = (fileName as text, columnTypes as list) as table =>
+				let
+				    Source = Csv.Document(
+				        Web.Contents("https://raw.githubusercontent.com",
+				            [RelativePath = "vmtl/ghost-warehouse-bi/0ebd319fb56546ef29b57318d71f83222664e540/data/public/v1/" & fileName]),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Expected = List.Transform(columnTypes, each _{0}),
+				    Checked = if Table.ColumnNames(Headers) = Expected then Headers
+				        else error "Unexpected CSV schema: " & fileName,
+				    Nulls = Table.ReplaceValue(Checked, "", null, Replacer.ReplaceValue, Expected),
+				    Typed = Table.TransformColumnTypes(Nulls, columnTypes, "en-US")
+				in
+				    Typed,
+				    Source = LoadCsv("DimScenario.csv", {
+				        {"ScenarioKey", type text},
+				        {"Experiment", type text},
+				        {"Policy", type text},
+				        {"IsBaseline", Int64.Type}
+				    })
+				in
+				    Source
+
+	table FactDailyOperations
+
+		measure 'New Orders' =
+			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[NewOrders]))
+			formatString: #,0
+			displayFolder: Operations
+
+		measure 'Shipped Orders' =
+			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[ShippedOrders]))
+			formatString: #,0
+			displayFolder: Operations
+
+		measure 'Shipped Units' =
+			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[ShippedUnits]))
+			formatString: #,0
+			displayFolder: Operations
+
+		measure 'Received Units' =
+			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[ReceivedUnits]))
+			formatString: #,0
+			displayFolder: Operations
+
+		measure 'Receiving Deferrals' =
+			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[DeferredReceivingUnits]))
+			formatString: #,0
+			displayFolder: Operations
+
+		measure 'Purchase Orders Created' =
+			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[PurchaseOrdersCreated]))
+			formatString: #,0
+			displayFolder: Operations
+
+		measure 'Ordered Units' =
+			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactDailyOperations[OrderedUnits]))
+			formatString: #,0
+			displayFolder: Operations
+
+		measure 'Shipment Revenue USD' =
+			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[ShipmentRevenueUSD]))
+			formatString: $#,0.00;($#,0.00);$0.00
+			displayFolder: Financial performance
+
+		measure 'Modeled Operating Income USD' =
+			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[ModeledOperatingIncomeUSD]))
+			formatString: $#,0.00;($#,0.00);$0.00
+			displayFolder: Financial performance
+
+		measure 'Purchase Commitments USD' =
+			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[PurchaseCommitmentsUSD]))
+			formatString: $#,0.00;($#,0.00);$0.00
+			displayFolder: Financial performance
+
+		measure 'Modeled Carrying Cost USD' =
+			IF(HASONEVALUE(DimScenario[ScenarioKey]), SUM(FactFinancialPerformance[ModeledDailyCarryingCostUSD]))
+			formatString: $#,0.00;($#,0.00);$0.00
+			displayFolder: Financial performance
+
+		measure 'Operating Days' =
+			IF(HASONEVALUE(DimScenario[ScenarioKey]), DISTINCTCOUNT(FactDailyOperations[Date]))
+			formatString: #,0
+			displayFolder: Operations
+
+		measure 'Shipment to Demand %' =
+			DIVIDE([Shipped Orders], [New Orders])
+			formatString: 0.00%
+			displayFolder: Operations
+
+		measure 'Modeled Operating Margin %' =
+			DIVIDE([Modeled Operating Income USD], [Shipment Revenue USD])
+			formatString: 0.00%
+			displayFolder: Financial performance
+
+		measure 'Orders per Operating Day' =
+			DIVIDE([New Orders], [Operating Days])
+			formatString: #,0.00
+			displayFolder: Operations
+
+		measure 'Shipments per Operating Day' =
+			DIVIDE([Shipped Orders], [Operating Days])
+			formatString: #,0.00
+			displayFolder: Operations
+
+		measure 'Net Backlog Growth' =
+			IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK([Operating Days]), [New Orders] - [Shipped Orders])
+			formatString: #,0
+			displayFolder: Operations
+
+		measure 'Closing Backlog' =
+			VAR LastDay = MAX(FactDailyOperations[Date])
+			RETURN
+			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+			        CALCULATE(MAX(FactDailyOperations[ClosingBacklog]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			formatString: #,0
+			displayFolder: Operations
+
+		measure 'Closing Backlog Units' =
+			VAR LastDay = MAX(FactDailyOperations[Date])
+			RETURN
+			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+			        CALCULATE(MAX(FactDailyOperations[ClosingBacklogUnits]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			formatString: #,0
+			displayFolder: Operations
+
+		measure 'Closing Inventory Units' =
+			VAR LastDay = MAX(FactInventorySnapshot[Date])
+			RETURN
+			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+			        CALCULATE(MAX(FactInventorySnapshot[ClosingInventoryUnits]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			formatString: #,0
+			displayFolder: Inventory & capacity
+
+		measure 'Occupied Locations' =
+			VAR LastDay = MAX(FactInventorySnapshot[Date])
+			RETURN
+			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+			        CALCULATE(MAX(FactInventorySnapshot[OccupiedLocations]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			formatString: #,0
+			displayFolder: Inventory & capacity
+
+		measure 'Empty Locations' =
+			VAR LastDay = MAX(FactInventorySnapshot[Date])
+			RETURN
+			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+			        CALCULATE(MAX(FactInventorySnapshot[EmptyLocations]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			formatString: #,0
+			displayFolder: Inventory & capacity
+
+		measure 'Occupancy %' =
+			VAR LastDay = MAX(FactInventorySnapshot[Date])
+			RETURN
+			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+			        CALCULATE(MAX(FactInventorySnapshot[OccupancyPct]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			formatString: 0.00%
+			displayFolder: Inventory & capacity
+
+		measure 'Volume Utilization %' =
+			VAR LastDay = MAX(FactInventorySnapshot[Date])
+			RETURN
+			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+			        CALCULATE(MAX(FactInventorySnapshot[VolumeUtilizationPct]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			formatString: 0.00%
+			displayFolder: Inventory & capacity
+
+		measure 'Over Capacity Locations' =
+			VAR LastDay = MAX(FactInventorySnapshot[Date])
+			RETURN
+			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+			        CALCULATE(MAX(FactInventorySnapshot[OverCapacityLocations]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			formatString: #,0
+			displayFolder: Inventory & capacity
+
+		measure 'Zero Stock Active SKUs' =
+			VAR LastDay = MAX(FactInventorySnapshot[Date])
+			RETURN
+			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+			        CALCULATE(MAX(FactInventorySnapshot[ZeroStockActiveSKUs]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			formatString: #,0
+			displayFolder: Inventory & capacity
+
+		measure 'Closing Inventory Value USD' =
+			VAR LastDay = MAX(FactFinancialPerformance[Date])
+			RETURN
+			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+			        CALCULATE(MAX(FactFinancialPerformance[ClosingInventoryValueUSD]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			formatString: $#,0.00;($#,0.00);$0.00
+			displayFolder: Inventory & capacity
+
+		measure 'Closing Backlog Value USD' =
+			VAR LastDay = MAX(FactFinancialPerformance[Date])
+			RETURN
+			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(LastDay),
+			        CALCULATE(MAX(FactFinancialPerformance[ClosingBacklogValueUSD]), KEEPFILTERS(DimDate[Date] = LastDay)))
+			formatString: $#,0.00;($#,0.00);$0.00
+			displayFolder: Financial performance
+
+		measure 'Trailing 14 Calendar Day Orders per Operating Day' =
+			VAR EndDay = MAX(FactDailyOperations[Date])
+			RETURN
+			    IF(HASONEVALUE(DimScenario[ScenarioKey]) && NOT ISBLANK(EndDay),
+			        CALCULATE([Orders per Operating Day],
+			            FILTER(ALL(DimDate), DimDate[Date] > EndDay - 14 && DimDate[Date] <= EndDay)))
+			formatString: #,0.00
+			displayFolder: Operations
+
+		measure 'Baseline Shipped Orders' =
+			VAR Experiment = SELECTEDVALUE(DimScenario[Experiment])
+			RETURN
+			    IF(NOT ISBLANK(Experiment),
+			        CALCULATE([Shipped Orders], REMOVEFILTERS(DimScenario),
+			            DimScenario[Experiment] = Experiment, DimScenario[IsBaseline] = 1))
+			formatString: #,0
+			displayFolder: Policy comparison
+
+		measure 'Shipped Orders vs Baseline %' =
+			VAR Baseline = [Baseline Shipped Orders]
+			RETURN
+			    IF(NOT ISBLANK([Shipped Orders]) && Baseline > 0,
+			        DIVIDE([Shipped Orders] - Baseline, Baseline))
+			formatString: 0.00%
+			displayFolder: Policy comparison
+
+		column Date
+			dataType: dateTime
+			isHidden
+			formatString: yyyy-MM-dd
+			summarizeBy: none
+			sourceColumn: Date
+
+		column ScenarioKey
+			dataType: string
+			isHidden
+			summarizeBy: none
+			sourceColumn: ScenarioKey
+
+		column NewOrders
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: NewOrders
+
+		column ShippedOrders
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: ShippedOrders
+
+		column ShippedUnits
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: ShippedUnits
+
+		column ReceivedUnits
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: ReceivedUnits
+
+		column DeferredReceivingUnits
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: DeferredReceivingUnits
+
+		column PurchaseOrdersCreated
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: PurchaseOrdersCreated
+
+		column OrderedUnits
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: OrderedUnits
+
+		column ClosingBacklog
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: ClosingBacklog
+
+		column ClosingBacklogUnits
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: ClosingBacklogUnits
+
+		partition FactDailyOperations = m
+			mode: import
+			source =
+				let
+				    LoadCsv = (fileName as text, columnTypes as list) as table =>
+				let
+				    Source = Csv.Document(
+				        Web.Contents("https://raw.githubusercontent.com",
+				            [RelativePath = "vmtl/ghost-warehouse-bi/0ebd319fb56546ef29b57318d71f83222664e540/data/public/v1/" & fileName]),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Expected = List.Transform(columnTypes, each _{0}),
+				    Checked = if Table.ColumnNames(Headers) = Expected then Headers
+				        else error "Unexpected CSV schema: " & fileName,
+				    Nulls = Table.ReplaceValue(Checked, "", null, Replacer.ReplaceValue, Expected),
+				    Typed = Table.TransformColumnTypes(Nulls, columnTypes, "en-US")
+				in
+				    Typed,
+				    Source = LoadCsv("FactDailyOperations.csv", {
+				        {"Date", type date},
+				        {"ScenarioKey", type text},
+				        {"NewOrders", Int64.Type},
+				        {"ShippedOrders", Int64.Type},
+				        {"ShippedUnits", Int64.Type},
+				        {"ReceivedUnits", Int64.Type},
+				        {"DeferredReceivingUnits", Int64.Type},
+				        {"PurchaseOrdersCreated", Int64.Type},
+				        {"OrderedUnits", Int64.Type},
+				        {"ClosingBacklog", Int64.Type},
+				        {"ClosingBacklogUnits", Int64.Type}
+				    })
+				in
+				    Source
+
+	table FactInventorySnapshot
+
+		column Date
+			dataType: dateTime
+			isHidden
+			formatString: yyyy-MM-dd
+			summarizeBy: none
+			sourceColumn: Date
+
+		column ScenarioKey
+			dataType: string
+			isHidden
+			summarizeBy: none
+			sourceColumn: ScenarioKey
+
+		column ClosingInventoryUnits
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: ClosingInventoryUnits
+
+		column OccupiedLocations
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: OccupiedLocations
+
+		column EmptyLocations
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: EmptyLocations
+
+		column OccupancyPct
+			dataType: double
+			isHidden
+			formatString: 0.00%
+			summarizeBy: none
+			sourceColumn: OccupancyPct
+
+		column VolumeUtilizationPct
+			dataType: double
+			isHidden
+			formatString: 0.00%
+			summarizeBy: none
+			sourceColumn: VolumeUtilizationPct
+
+		column OverCapacityLocations
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: OverCapacityLocations
+
+		column ZeroStockActiveSKUs
+			dataType: int64
+			isHidden
+			summarizeBy: none
+			sourceColumn: ZeroStockActiveSKUs
+
+		partition FactInventorySnapshot = m
+			mode: import
+			source =
+				let
+				    LoadCsv = (fileName as text, columnTypes as list) as table =>
+				let
+				    Source = Csv.Document(
+				        Web.Contents("https://raw.githubusercontent.com",
+				            [RelativePath = "vmtl/ghost-warehouse-bi/0ebd319fb56546ef29b57318d71f83222664e540/data/public/v1/" & fileName]),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Expected = List.Transform(columnTypes, each _{0}),
+				    Checked = if Table.ColumnNames(Headers) = Expected then Headers
+				        else error "Unexpected CSV schema: " & fileName,
+				    Nulls = Table.ReplaceValue(Checked, "", null, Replacer.ReplaceValue, Expected),
+				    Typed = Table.TransformColumnTypes(Nulls, columnTypes, "en-US")
+				in
+				    Typed,
+				    Source = LoadCsv("FactInventorySnapshot.csv", {
+				        {"Date", type date},
+				        {"ScenarioKey", type text},
+				        {"ClosingInventoryUnits", Int64.Type},
+				        {"OccupiedLocations", Int64.Type},
+				        {"EmptyLocations", Int64.Type},
+				        {"OccupancyPct", Percentage.Type},
+				        {"VolumeUtilizationPct", Percentage.Type},
+				        {"OverCapacityLocations", Int64.Type},
+				        {"ZeroStockActiveSKUs", Int64.Type}
+				    })
+				in
+				    Source
+
+	table FactFinancialPerformance
+
+		column Date
+			dataType: dateTime
+			isHidden
+			formatString: yyyy-MM-dd
+			summarizeBy: none
+			sourceColumn: Date
+
+		column ScenarioKey
+			dataType: string
+			isHidden
+			summarizeBy: none
+			sourceColumn: ScenarioKey
+
+		column ShipmentRevenueUSD
+			dataType: decimal
+			isHidden
+			formatString: $#,0.00
+			summarizeBy: none
+			sourceColumn: ShipmentRevenueUSD
+
+		column ModeledOperatingIncomeUSD
+			dataType: decimal
+			isHidden
+			formatString: $#,0.00
+			summarizeBy: none
+			sourceColumn: ModeledOperatingIncomeUSD
+
+		column PurchaseCommitmentsUSD
+			dataType: decimal
+			isHidden
+			formatString: $#,0.00
+			summarizeBy: none
+			sourceColumn: PurchaseCommitmentsUSD
+
+		column ClosingInventoryValueUSD
+			dataType: decimal
+			isHidden
+			formatString: $#,0.00
+			summarizeBy: none
+			sourceColumn: ClosingInventoryValueUSD
+
+		column ModeledDailyCarryingCostUSD
+			dataType: decimal
+			isHidden
+			formatString: $#,0.00
+			summarizeBy: none
+			sourceColumn: ModeledDailyCarryingCostUSD
+
+		column ClosingBacklogValueUSD
+			dataType: decimal
+			isHidden
+			formatString: $#,0.00
+			summarizeBy: none
+			sourceColumn: ClosingBacklogValueUSD
+
+		partition FactFinancialPerformance = m
+			mode: import
+			source =
+				let
+				    LoadCsv = (fileName as text, columnTypes as list) as table =>
+				let
+				    Source = Csv.Document(
+				        Web.Contents("https://raw.githubusercontent.com",
+				            [RelativePath = "vmtl/ghost-warehouse-bi/0ebd319fb56546ef29b57318d71f83222664e540/data/public/v1/" & fileName]),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Expected = List.Transform(columnTypes, each _{0}),
+				    Checked = if Table.ColumnNames(Headers) = Expected then Headers
+				        else error "Unexpected CSV schema: " & fileName,
+				    Nulls = Table.ReplaceValue(Checked, "", null, Replacer.ReplaceValue, Expected),
+				    Typed = Table.TransformColumnTypes(Nulls, columnTypes, "en-US")
+				in
+				    Typed,
+				    Source = LoadCsv("FactFinancialPerformance.csv", {
+				        {"Date", type date},
+				        {"ScenarioKey", type text},
+				        {"ShipmentRevenueUSD", Currency.Type},
+				        {"ModeledOperatingIncomeUSD", Currency.Type},
+				        {"PurchaseCommitmentsUSD", Currency.Type},
+				        {"ClosingInventoryValueUSD", Currency.Type},
+				        {"ModeledDailyCarryingCostUSD", Currency.Type},
+				        {"ClosingBacklogValueUSD", Currency.Type}
+				    })
+				in
+				    Source
+
+	relationship FactDailyOperations_DimDate
+		fromColumn: FactDailyOperations.Date
+		toColumn: DimDate.Date
+
+	relationship FactDailyOperations_DimScenario
+		fromColumn: FactDailyOperations.ScenarioKey
+		toColumn: DimScenario.ScenarioKey
+
+	relationship FactInventorySnapshot_DimDate
+		fromColumn: FactInventorySnapshot.Date
+		toColumn: DimDate.Date
+
+	relationship FactInventorySnapshot_DimScenario
+		fromColumn: FactInventorySnapshot.ScenarioKey
+		toColumn: DimScenario.ScenarioKey
+
+	relationship FactFinancialPerformance_DimDate
+		fromColumn: FactFinancialPerformance.Date
+		toColumn: DimDate.Date
+
+	relationship FactFinancialPerformance_DimScenario
+		fromColumn: FactFinancialPerformance.ScenarioKey
+		toColumn: DimScenario.ScenarioKey
