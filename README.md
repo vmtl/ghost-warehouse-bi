@@ -1,6 +1,6 @@
 # Ghost Warehouse BI — Enterprise Decision Intelligence
 
-Archive-backed development foundation for a native Power BI report using the public, synthetic Ghost Warehouse research archives. No Neon account, database credentials or paid infrastructure are needed. This is not yet a finished Power BI report.
+Archive-backed Power BI decision intelligence using public, synthetic Ghost Warehouse research archives. No Neon account, database credentials or paid infrastructure required. The author has accepted native refresh and audit functionality in the seven-page v2.1.2 offline project; distribution artifacts are being prepared.
 
 ## Reproduce
 
@@ -23,7 +23,7 @@ The script downloads five immutable source files, checks Git blob hashes, reconc
 
 ## Status
 
-Source audit performed on actual GitHub JSON using JavaScript. Python extraction logic passed five local synthetic-fixture tests. The actual-source Python build passed 1,973 checks and generated 383 rows; release validation passed 36 additional KPI checks. The public v1 extracts were published at commit `0ebd319fb56546ef29b57318d71f83222664e540` and all six published blobs match the first validated workflow artifact byte for byte. See [successful workflow](https://github.com/vmtl/ghost-warehouse-bi/actions/runs/47574599648). Native Power BI import, DAX execution, visual design and report distribution remain future phases.
+Source audit performed on actual GitHub JSON using JavaScript. Python extraction logic passed five local synthetic-fixture tests. The actual-source Python build passed 1,973 checks and generated 383 rows; release validation passed 36 additional KPI checks. The public v1 extracts were published at commit `0ebd319fb56546ef29b57318d71f83222664e540` and all six published blobs match the first validated workflow artifact byte for byte. See [successful workflow](https://github.com/vmtl/ghost-warehouse-bi/actions/runs/47574599648). The initial native semantic model and executive KPI reconciliation passed. The v2.1.2 offline report has been built and the author confirmed successful native refresh and audit functionality.
 
 ## Desktop starter
 
@@ -33,4 +33,9 @@ Source audit performed on actual GitHub JSON using JavaScript. Python extraction
 - [Starter DAX measures](dax/README.md)
 - [KPI validation and acceptance](validation/README.md)
 
-No PBIX or live Power BI Service deployment yet.
+## Current report release
+
+- [v2.1.2 case study, engineering architecture and release checklist](releases/v2.1.2/README.md)
+- [Release manifest and package checksum](releases/v2.1.2/manifest.json)
+
+The Desktop starter above is historical development scaffolding. The accepted report uses embedded typed archive data for reproducible offline refresh. Source package upload, native PBIX export, screenshot evidence and final publication remain pending; no live Power BI Service deployment.
