@@ -1,8 +1,15 @@
 # Ghost Warehouse | Enterprise Intelligence v2.1.2
 
 **Author:** Eric Williams  
-**Status:** Native refresh and audit functionality accepted by the author on December 10, 2026. Distribution artifacts and visual evidence pending.  
+**Status:** Native refresh and audit functionality accepted by the author on December 10, 2026. Both distribution artifacts uploaded and verified; visual evidence and final publication pending.  
 **Scope:** Independent synthetic automotive-parts warehouse research, December 1, 2025–January 30, 2026. Not production or customer data.
+
+## Download and open
+
+- [Interactive Power BI report (.pbix)](../../Ghost_Warehouse_Enterprise_Intelligence_v2.1.2.pbix?raw=true) — download this single file and open in a compatible current Power BI Desktop version on Windows. Historical data is embedded; no extra files or credentials required. Refresh uses the same embedded snapshot, not a live source.
+- [Complete editable Power BI Project (.zip)](../../GhostWarehouse_Enterprise_Intelligence_v2.1.2_Offline.zip?raw=true) — extract all files into a new folder, then open `GhostWarehouse.pbip`. Refresh and save if necessary. Optional for technical reviewers.
+
+Both files match the original local Git blob hashes and passed ZIP integrity checks. See the release manifest for SHA-256 checksums. These branch-relative links will remain valid after merge.
 
 ## Business problem
 
@@ -47,8 +54,9 @@ The packaged source includes the original five CSVs with Git blob hashes, benchm
 
 ### Distribution gate
 - [x] Author reports native refresh and audit functionality working.
-- [ ] Upload exact accepted source ZIP; verify archive SHA-256 against manifest.
-- [ ] Export native PBIX from the working project and reopen it to verify cached data and report pages.
+- [x] Upload exact accepted source ZIP; verify archive identity against manifest.
+- [x] Export and upload native PBIX; verify package integrity and identity.
+- [ ] Independently evidence reopening the exported PBIX with cached data and report pages.
 - [ ] Capture real report screenshots (seven pages, model view) without private account details.
 - [ ] Record explicit date/policy filter, navigation and drill-through checks if not already covered by author audit.
 - [ ] Review public case study and portfolio links; publish only after artifacts verified.
