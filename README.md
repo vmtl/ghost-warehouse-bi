@@ -1,6 +1,11 @@
 # Ghost Warehouse BI — Enterprise Decision Intelligence
 
-Archive-backed Power BI decision intelligence using public, synthetic Ghost Warehouse research archives. No Neon account, database credentials or paid infrastructure required. The author has accepted native refresh and audit functionality in the seven-page v2.1.2 offline project; distribution artifacts are being prepared.
+Archive-backed Power BI decision intelligence using public, synthetic Ghost Warehouse research archives. No Neon account, database credentials or paid infrastructure required. The author has accepted native refresh and audit functionality in the seven-page v2.1.2 offline project; both downloadable artifacts are verified; final visual evidence and publication are pending.
+
+## Download the report
+
+- [Interactive Power BI dashboard (.pbix)](Ghost_Warehouse_Enterprise_Intelligence_v2.1.2.pbix?raw=true) — standalone offline report for Power BI Desktop on Windows.
+- [Editable Power BI project (.zip)](GhostWarehouse_Enterprise_Intelligence_v2.1.2_Offline.zip?raw=true) — optional complete project source. Extract before opening the PBIP.
 
 ## Reproduce
 
@@ -38,4 +43,4 @@ Source audit performed on actual GitHub JSON using JavaScript. Python extraction
 - [v2.1.2 case study, engineering architecture and release checklist](releases/v2.1.2/README.md)
 - [Release manifest and package checksum](releases/v2.1.2/manifest.json)
 
-The Desktop starter above is historical development scaffolding. The accepted report uses embedded typed archive data for reproducible offline refresh. Source package upload, native PBIX export, screenshot evidence and final publication remain pending; no live Power BI Service deployment.
+The Desktop starter above is historical development scaffolding. The accepted report uses embedded typed archive data for reproducible offline refresh. The native PBIX and source package are uploaded and verified. Screenshot evidence, native PBIX reopen evidence and final publication remain pending; no live Power BI Service deployment.
