@@ -1,15 +1,25 @@
 {
   "version": "2.1.2",
-  "status": "author-accepted-refresh-and-audit; distribution pending",
+  "status": "author-accepted-refresh-and-audit; distribution artifacts verified; visual evidence pending",
   "accepted_on": "2026-12-10",
   "artifact": {
     "filename": "GhostWarehouse_Enterprise_Intelligence_v2.1.2_Offline.zip",
     "sha256": "605dae3d7adb0ab485d883fd5957ebf723b5157969fa6f9b69f6b05fd1c1430e",
     "archive_entries": 128,
-    "uploaded": false
+    "uploaded": true,
+    "bytes": 134816,
+    "git_blob_sha": "f1a803e90bc4d64b0ceb65d4e5a3a48c58896221",
+    "integrity": "Exact Git blob hash matched local accepted archive; local ZIP CRC validation passed"
   },
   "native_pbix": {
-    "uploaded": false
+    "uploaded": true,
+    "filename": "Ghost_Warehouse_Enterprise_Intelligence_v2.1.2.pbix",
+    "bytes": 177872,
+    "sha256": "b100b2e0d1173442587319fd650efa9cd973e63b9bc54531782ba7ee0382852f",
+    "git_blob_sha": "842ecab90b4d2f5b61ea0050de1f0dfd7df1ed1a",
+    "archive_entries": 112,
+    "integrity": "Exact Git blob hash matched uploaded native PBIX; local ZIP CRC validation passed",
+    "native_reopen": "not separately evidenced"
   },
   "source": {
     "repo": "vmtl/ghost-warehouse-bi",
