@@ -1,0 +1,60 @@
+{
+  "version": "2.1.3",
+  "status": "native visual evidence accepted; artifact uploads pending",
+  "supersedes": "2.1.2",
+  "model": {
+    "tables": 5,
+    "source_rows": 383,
+    "measures": 31,
+    "relationships": 6
+  },
+  "report": {
+    "pages": 7,
+    "visual_definitions": 93,
+    "corrected_table_measure_projections": 21
+  },
+  "artifacts": [
+    {
+      "filename": "Ghost_Warehouse_Enterprise_Intelligence_v2.1.3.pbix",
+      "bytes": 178123,
+      "sha256": "7b562641c18e9dfcb56eccf9db7b5c5b8c6db370d01171adb346671e503dcc88",
+      "git_blob_sha": "d1dabc73b0886151700ca841e676f8df1fc83a28",
+      "archive_entries": 112,
+      "repository_upload": "pending"
+    },
+    {
+      "filename": "GhostWarehouse_Enterprise_Intelligence_v2.1.3_Offline.zip",
+      "bytes": 135624,
+      "sha256": "ed159d157880b6a45f84b2b0619e724c1c99a27527499e1b1c6869f83ec453a0",
+      "git_blob_sha": "79ea28cf3077b7cdc0bce3c1e768994aa260cf99",
+      "archive_entries": 128,
+      "repository_upload": "pending"
+    },
+    {
+      "filename": "GhostWarehouse_PowerBI_Gallery_v2.1.3.zip",
+      "bytes": 1672857,
+      "sha256": "085627b3c74f665d63180352b76556094f4a870172313d03b66d2dbf103afb16",
+      "git_blob_sha": "bb878881560c17e3b97b18e86487674b576ab1f5",
+      "archive_entries": 7,
+      "repository_upload": "pending"
+    },
+    {
+      "filename": "Ghost_Warehouse_Enterprise_Intelligence_v2.1.3.pdf",
+      "bytes": 641952,
+      "sha256": "be8e3c5463e06f8abb6b713f348802668710de4466caf9ff2768307ba7edece3",
+      "git_blob_sha": "2f41f78b9f58934bc69c3845b6391eded6f5d6c6",
+      "pages": 7,
+      "repository_upload": "pending"
+    }
+  ],
+  "acceptance": {
+    "native_pdf": "all seven pages populated; policy chart labels visible and three tables populated",
+    "native_scorecard": "both receiving rows reconciled; multi-policy total blank",
+    "pbix_integrity": "CRC passed; 7 page and 93 visual definitions; embedded DataModel; all 21 corrected table measure projections retained",
+    "limitations": [
+      "PDF scorecard and detail tables may clip rows because static export captures only visible scroll area",
+      "Standalone PBIX reopen and explicit drill-through filter propagation not independently evidenced",
+      "No independent Power BI Desktop runtime"
+    ]
+  }
+}
