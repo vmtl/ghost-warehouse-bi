@@ -1,0 +1,38 @@
+{
+  "version": "2.1.2",
+  "status": "author-accepted-refresh-and-audit; distribution pending",
+  "accepted_on": "2026-12-10",
+  "artifact": {
+    "filename": "GhostWarehouse_Enterprise_Intelligence_v2.1.2_Offline.zip",
+    "sha256": "605dae3d7adb0ab485d883fd5957ebf723b5157969fa6f9b69f6b05fd1c1430e",
+    "archive_entries": 128,
+    "uploaded": false
+  },
+  "native_pbix": {
+    "uploaded": false
+  },
+  "source": {
+    "repo": "vmtl/ghost-warehouse-bi",
+    "commit": "0ebd319fb56546ef29b57318d71f83222664e540",
+    "directory": "data/public/v1",
+    "upstream_commit": "b2b82f0645067fec9754c2e5226b96305949ad3e"
+  },
+  "model": {
+    "tables": 5,
+    "rows": 383,
+    "relationships": 6,
+    "measures": 31,
+    "import": "offline literal typed tables",
+    "report_pages": 7,
+    "visual_definitions": 93
+  },
+  "validation": {
+    "source_blob_hashes": 5,
+    "recomputed_totals": 28,
+    "author_native_refresh": "passed",
+    "author_audit_features": "passed",
+    "independent_native_runtime": "unavailable",
+    "explicit_interaction_evidence": "pending"
+  },
+  "publication": "not published"
+}
