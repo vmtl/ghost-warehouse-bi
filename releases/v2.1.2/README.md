@@ -28,6 +28,12 @@ Evaluate how receiving and replenishment policies affect order fulfillment, back
 - Predictive replenishment shipped 214 fewer orders (-9.03%), increased closing backlog by 214 orders and increased purchase commitments by $4,696,870.20 relative to static. Modeled operating income fell by $86,273.19.
 - Recommend further controlled testing of optimized receiving and reviewing predictive reorder parameters, lead times and constraints before adopting the predictive policy. These are simulation findings, not realized savings or causal evidence from a live facility.
 
+## Semantic model diagram
+
+![Source-derived five-table semantic model](semantic-model.svg)
+
+The diagram is reconstructed from the accepted archive's TMDL table and relationship definitions, not a screenshot of the native Model view. It shows the six single-direction dimension-to-fact relationships.
+
 ## Engineering architecture
 
 Pinned Ghost Warehouse research archives -> Python ETL and source reconciliation -> five versioned CSV extracts -> Power Query M literal typed import partitions -> Power BI star schema -> 31 explicit DAX measures -> seven PBIR pages.
@@ -57,7 +63,10 @@ The packaged source includes the original five CSVs with Git blob hashes, benchm
 - [x] Upload exact accepted source ZIP; verify archive identity against manifest.
 - [x] Export and upload native PBIX; verify package integrity and identity.
 - [ ] Independently evidence reopening the exported PBIX with cached data and report pages.
-- [ ] Capture real report screenshots (seven pages, model view) without private account details.
+- [x] Produce a source-derived semantic model diagram from the verified project archive.
+- [x] Receive a native seven-page PDF export from the author.
+- [ ] Correct and re-export pages 5 and 6: the PDF scorecard and both detail tables show only dimension columns. Saved PBIX metadata confirms all 21 table measure projections are inactive. Policy comparison chart category labels also do not appear in the PDF; verify visibility in Desktop.
+- [ ] Publish final gallery after visual defects are corrected. Native Model view screenshot optional (source-derived diagram is labeled).
 - [ ] Record explicit date/policy filter, navigation and drill-through checks if not already covered by author audit.
 - [ ] Review public case study and portfolio links; publish only after artifacts verified.
 
