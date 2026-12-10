@@ -1,6 +1,6 @@
 {
   "version": "2.1.3",
-  "status": "native visual evidence accepted; all four distribution artifacts verified; portfolio publication pending",
+  "status": "native visual evidence accepted; distribution artifacts verified; publication pending",
   "supersedes": "2.1.2",
   "model": {
     "tables": 5,
@@ -21,7 +21,8 @@
       "git_blob_sha": "d1dabc73b0886151700ca841e676f8df1fc83a28",
       "archive_entries": 112,
       "repository_upload": "verified",
-      "integrity": "Git blob hash matched expected original artifact"
+      "integrity": "Git blob hash matched expected original artifact",
+      "repository_integrity": "Git blob SHA matches accepted original"
     },
     {
       "filename": "GhostWarehouse_Enterprise_Intelligence_v2.1.3_Offline.zip",
@@ -30,7 +31,8 @@
       "git_blob_sha": "79ea28cf3077b7cdc0bce3c1e768994aa260cf99",
       "archive_entries": 128,
       "repository_upload": "verified",
-      "integrity": "Git blob hash matched expected original artifact"
+      "integrity": "Git blob hash matched expected original artifact",
+      "repository_integrity": "Git blob SHA matches accepted original"
     },
     {
       "filename": "GhostWarehouse_PowerBI_Gallery_v2.1.3.zip",
@@ -39,7 +41,8 @@
       "git_blob_sha": "bb878881560c17e3b97b18e86487674b576ab1f5",
       "archive_entries": 7,
       "repository_upload": "verified",
-      "integrity": "Git blob hash matched expected original artifact"
+      "integrity": "Git blob hash matched expected original artifact",
+      "repository_integrity": "Git blob SHA matches accepted original"
     },
     {
       "filename": "Ghost_Warehouse_Enterprise_Intelligence_v2.1.3.pdf",
@@ -48,7 +51,8 @@
       "git_blob_sha": "2f41f78b9f58934bc69c3845b6391eded6f5d6c6",
       "pages": 7,
       "repository_upload": "verified",
-      "integrity": "Git blob hash matched expected original artifact"
+      "integrity": "Git blob hash matched expected original artifact",
+      "repository_integrity": "Git blob SHA matches accepted original"
     }
   ],
   "acceptance": {
