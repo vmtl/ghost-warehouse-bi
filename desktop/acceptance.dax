@@ -1,0 +1,29 @@
+EVALUATE
+ROW(
+    "DimDate", COUNTROWS(DimDate),
+    "DimScenario", COUNTROWS(DimScenario),
+    "FactDailyOperations", COUNTROWS(FactDailyOperations),
+    "FactInventorySnapshot", COUNTROWS(FactInventorySnapshot),
+    "FactFinancialPerformance", COUNTROWS(FactFinancialPerformance)
+)
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    DimScenario[ScenarioKey],
+    "Days", [Operating Days],
+    "New orders", [New Orders],
+    "Shipped orders", [Shipped Orders],
+    "Received units", [Received Units],
+    "Closing backlog", [Closing Backlog],
+    "Revenue USD", [Shipment Revenue USD],
+    "Income USD", [Modeled Operating Income USD],
+    "Commitments USD", [Purchase Commitments USD],
+    "Margin", [Modeled Operating Margin %],
+    "Shipped vs baseline", [Shipped Orders vs Baseline %],
+    "Occupancy", [Occupancy %],
+    "Closing inventory value", [Closing Inventory Value USD]
+)
+ORDER BY DimScenario[ScenarioKey]
+
+EVALUATE
+ROW("All policies shipped (must be blank)", [Shipped Orders], "All policies revenue (must be blank)", [Shipment Revenue USD])
